@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* برای سازگاری بهتر dark mode در Tailwind (اختیاری برای v3، ضروری برای v4) */
+@custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* فونت‌ها و پایه استایل‌ها */
+@layer base {
+    :root {
+        --background: #ffffff; /* white */
+        --foreground: #111827; /* gray-900 */
+    }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+    .dark {
+        --background: #111827; /* gray-900 */
+        --foreground: #f3f4f6; /* gray-100 */
+    }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    html {
+        background-color: var(--background);
+        color: var(--foreground);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        margin: 0;
+        padding: 0;
+        height: 100%; /* پوشش کامل viewport */
+    }
+
+    body {
+        background-color: var(--background); /* مستقیم اعمال کن یا inherit برای جلوگیری از override */
+        color: var(--foreground);
+        font-family: var(--font-geist-sans), sans-serif;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh; /* حداقل height برای پوشش کل صفحه بدون اسکرول خالی */
+        box-sizing: border-box; /* جلوگیری از به هم ریختن layout */
+    }
+
+    /* input, button و فرم‌ها به طور پیش‌فرض Tailwind */
+    input, textarea, select, button {
+        font-family: inherit;
+        color: inherit;
+    }
 }
